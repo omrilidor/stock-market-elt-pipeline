@@ -1,0 +1,22 @@
+# Connection profiles for the dbt project. No secrets here: the local target runs
+# Spark inside the dbt process; the databricks target (week 5) will read its host
+# and token with env_var() from .env.
+stock_market:
+  target: local
+  outputs:
+    local:
+      type: spark
+      method: session  # dbt starts its own local SparkSession (no cluster, no server)
+      host: NA  # required by dbt-spark, unused by the session method
+      schema: stock_market
+      # Same config as load/spark_session.py build_spark(), so dbt sees the bronze
+      # tables in the same Derby metastore and warehouse dir. dbt-spark calls
+      # enableHiveSupport() itself. Absolute paths: the repo is always at
+      # /workspaces/stock-market-elt-pipeline inside the Dev Container.
+      server_side_parameters:
+        "spark.jars.packages": "io.delta:delta-spark_2.12:3.3.3"
+        "spark.sql.extensions": "io.delta.sql.DeltaSparkSessionExtension"
+        "spark.sql.catalog.spark_catalog": "org.apache.spark.sql.delta.catalog.DeltaCatalog"
+        "spark.sql.warehouse.dir": "/workspaces/stock-market-elt-pipeline/data/lakehouse"
+        "spark.hadoop.javax.jdo.option.ConnectionURL": "jdbc:derby:;databaseName=/workspaces/stock-market-elt-pipeline/data/lakehouse/metastore_db;create=true"
+        "spark.driver.extraJavaOptions": "-Dderby.system.home=/workspaces/stock-market-elt-pipeline/data/lakehouse"

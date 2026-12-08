@@ -1,0 +1,16 @@
+version: 2
+
+sources:
+  - name: yfinance
+    description: "Raw yfinance data, loaded by load/bronze_load.py. One row per record per run_date."
+    schema: stock_market
+    tables:
+      - name: prices
+        identifier: bronze_yfinance_prices
+        description: "Daily OHLCV prices, not adjusted (auto_adjust=False)."
+      - name: splits
+        identifier: bronze_yfinance_splits
+        description: "Stock splits per ticker and date."
+      - name: dividends
+        identifier: bronze_yfinance_dividends
+        description: "Dividends per ticker and date."

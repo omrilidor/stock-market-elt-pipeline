@@ -59,14 +59,15 @@ docs/plans/       daily plans and progress
 - **End of each day:** when I say I'm done, update today's file in `docs/plans/` with what got finished, then write the next work day's plan (2 hours, time-blocked, with a "done when" checklist) as a new file there. Fridays and Saturdays are days off.
 
 ## Timeline (Sun–Thu, 2 hours a day)
-**Revised Nov 22 for baby-step pace** (new concepts take ~2× what the first plan assumed). Strategy: one **vertical slice** first, yfinance from bronze to gold, so something works end to end early; SEC and FRED follow the same pattern afterwards. The buffer week is now used for the finish; stretch goals only if time is left.
+**Revised Dec 2** (second revision; the first, on Nov 22, was for baby-step pace). Work stopped Nov 24–Dec 1, so week 3 only started on Dec 2. Strategy unchanged: one **vertical slice** first, yfinance from bronze to gold, so something works end to end early; SEC and FRED follow the same pattern. The finish moves one week later, to Dec 31; stretch goals only if time is left.
 
 | Week | Dates | Focus |
 |---|---|---|
 | 1 | Nov 15–19 | ✅ Setup, repo, Databricks account, extract scripts, upload to Volume |
-| 2 | Nov 22–26 | ✅ yfinance bronze load. PR, Spark UI. dbt setup (dbt-spark session), sources on bronze, first staging model + tests |
-| 3 | Nov 29–Dec 3 | dbt yfinance slice: staging (splits, dividends), intermediate (split/dividend-adjusted prices), incremental `merge` mart, tests (`unique`, `not_null`, `high >= low`, `price > 0`) |
-| 4 | Dec 6–10 | SEC + FRED: bronze load, staging, `dim_company` snapshot (SCD2), dbt docs |
-| 5 | Dec 13–17 | Port to Databricks: load from Volume, dbt-databricks target, Databricks Job |
-| 6 | Dec 20–24 | Simple dashboard, GitHub Actions CI (pytest + dbt build), README, resume and LinkedIn |
+| 2 | Nov 22–26 | ✅ yfinance bronze load + tests (Nov 22–23 only) |
+| 3 | Nov 29–Dec 3 | ✅ Bronze PR merged, Spark UI. dbt setup (dbt-spark session), sources on bronze (Dec 2). Dec 3: first staging model `stg_yfinance__prices` + tests, dbt PR |
+| 4 | Dec 6–10 | dbt yfinance slice: staging (splits, dividends), intermediate (split/dividend-adjusted prices), incremental `merge` mart, tests (`unique`, `not_null`, `high >= low`, `price > 0`) |
+| 5 | Dec 13–17 | SEC + FRED: bronze load, staging, `dim_company` snapshot (SCD2), dbt docs |
+| 6 | Dec 20–24 | Port to Databricks: load from Volume, dbt-databricks target, Databricks Job |
+| 7 | Dec 27–31 | Simple dashboard, GitHub Actions CI (pytest + dbt build), README, resume and LinkedIn |
 | Stretch | — | Daily scheduled extract in GitHub Actions, more dashboard pages |
